@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AI SEO Master - Mobile App</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AI SEO Master">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+            height: 100vh;
+            position: fixed;
+            width: 100%;
+        }
+        
+        .app {
+            height: 100vh;
+            background: #fff;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .feature-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h3 {
+            color: #1e40af;
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-card .icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-item.active {
+            color: #1e40af;
+        }
+        
+        .nav-item .icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+        
+        .content-analyzer {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .content-analyzer textarea {
+            width: 100%;
+            height: 120px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 14px;
+            resize: none;
+            font-family: inherit;
+        }
+        
+        .content-analyzer textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        .analysis-result {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #10b981;
+        }
+        
+        .score {
+            font-size: 24px;
+            font-weight: 700;
+            color: #10b981;
+        }
+        
+        .install-prompt {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .install-prompt.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .app::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .app {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Bottom padding to account for nav */
+        .main-content {
+            padding-bottom: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div class="install-prompt" id="installPrompt">
+            <p><strong>📱 Install AI SEO Master</strong></p>
+            <p>Add to your home screen for the full app experience!</p>
+            <button onclick="hideInstallPrompt()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; margin-top: 10px;">Got it!</button>
+        </div>
+        
+        <div class="header">
+            <h1>🤖 AI SEO Master</h1>
+            <p>Predict Rankings • Optimize Content • Dominate Google</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">73%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">94%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+            
+            <div class="feature-card pulse" onclick="analyzeContent()">
+                <h3><span class="icon">🎯</span>AI Rank Predictor</h3>
+                <p>Get instant predictions on where your content will rank on Google before you publish it!</p>
+                <button class="action-btn">Analyze My Content</button>
+            </div>
+            
+            <div class="feature-card" onclick="findKeywords()">
+                <h3><span class="icon">💎</span>Hidden Keyword Hunter</h3>
+                <p>Discover profitable keywords your competitors don't know about with AI-powered research.</p>
+                <button class="action-btn">Find Hidden Gems</button>
+            </div>
+            
+            <div class="feature-card" onclick="spyCompetitors()">
+                <h3><span class="icon">🕵️</span>Competitor Intelligence</h3>
+                <p>Reverse-engineer your competitors' ranking strategies and steal their best tactics.</p>
+                <button class="action-btn">Spy on Competitors</button>
+            </div>
+            
+            <div class="feature-card" onclick="trackRankings()">
+                <h3><span class="icon">📊</span>Real-Time Rank Tracker</h3>
+                <p>Monitor your keyword positions 24/7 with instant notifications when you move up!</p>
+                <button class="action-btn">Track Rankings</button>
+            </div>
+            
+            <div class="content-analyzer" id="contentAnalyzer" style="display: none;">
+                <h3 style="margin-bottom: 15px; color: #1e40af;">📝 Content Analysis</h3>
+                <textarea placeholder="Paste your content here to get AI predictions..." id="contentInput"></textarea>
+                <button class="action-btn" onclick="runAnalysis()">🤖 Analyze with AI</button>
+                <div id="analysisResults"></div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="showHome()">
+                <div class="icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showAnalyze()">
+                <div class="icon">🎯</div>
+                <div>Analyze</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showKeywords()">
+                <div class="icon">💎</div>
+                <div>Keywords</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showStats()">
+                <div class="icon">📊</div>
+                <div>Stats</div>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Show install prompt after 3 seconds
+        setTimeout(() => {
+            document.getElementById('installPrompt').classList.add('show');
+        }, 3000);
+        
+        function hideInstallPrompt() {
+            document.getElementById('installPrompt').style.display = 'none';
+        }
+        
+        // PWA Install functionality
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            const installPrompt = document.getElementById('installPrompt');
+            installPrompt.innerHTML = `
+                <p><strong>📱 Install AI SEO Master App</strong></p>
+                <p>Add to your home screen for the full experience!</p>
+                <button onclick="installApp()" style="background: white; color: #f59e0b; border: none; padding: 10px 20px; border-radius: 20px; margin: 5px; font-weight: bold;">Install App</button>
+                <button onclick="hideInstallPrompt()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; margin: 5px;">Maybe Later</button>
+            `;
+            installPrompt.classList.add('show');
+        });
+        
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    if (result.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    hideInstallPrompt();
+                });
+            }
+        }
+        
+        // App functionality
+        function analyzeContent() {
+            document.getElementById('contentAnalyzer').style.display = 'block';
+            document.getElementById('contentAnalyzer').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function runAnalysis() {
+            const content = document.getElementById('contentInput').value;
+            if (!content.trim()) {
+                alert('Please enter some content to analyze!');
+                return;
+            }
+            
+            // Simulate AI analysis
+            const resultsDiv = document.getElementById('analysisResults');
+            resultsDiv.innerHTML = `
+                <div class="analysis-result">
+                    <h4 style="color: #10b981; margin-bottom: 10px;">🤖 AI Analysis Complete</h4>
+                    <div class="score">SEO Score: 78/100</div>
+                    <p style="margin: 10px 0; color: #666;"><strong>Ranking Prediction:</strong> 73% chance of ranking #3-5 within 30 days</p>
+                    <p style="color: #666;"><strong>Optimization Tips:</strong></p>
+                    <ul style="margin: 10px 0; padding-left: 20px; color: #666;">
+                        <li>Add 2-3 more H2 headings</li>
+                        <li>Include "SEO optimization" keyword 2 more times</li>
+                        <li>Add FAQ section at the end</li>
+                        <li>Increase content length by ~300 words</li>
+                    </ul>
+                </div>
+            `;
+            
+            // Haptic feedback if available
+            if (navigator.vibrate) {
+                navigator.vibrate(200);
+            }
+        }
+        
+        function findKeywords() {
+            showToast('🔍 Finding hidden keywords...', 'This feature finds profitable keywords your competitors don\'t know about!');
+        }
+        
+        function spyCompetitors() {
+            showToast('🕵️ Analyzing competitors...', 'Reverse-engineering their ranking strategies now!');
+        }
+        
+        function trackRankings() {
+            showToast('📊 Setting up tracking...', 'Your keywords will be monitored 24/7 with instant updates!');
+        }
+        
+        function showToast(title, message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 20px;
+                right: 20px;
+                background: #10b981;
+                color: white;
+                padding: 15px;
+                border-radius: 10px;
+                z-index: 1000;
+                animation: slideDown 0.3s ease;
+                text-align: center;
+            `;
+            toast.innerHTML = `<strong>${title}</strong><br><small>${message}</small>`;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        // Navigation
+        function showHome() {
+            updateActiveNav(0);
+            showToast('🏠 Home', 'Welcome back to AI SEO Master!');
+        }
+        
+        function showAnalyze() {
+            updateActiveNav(1);
+            analyzeContent();
+        }
+        
+        function showKeywords() {
+            updateActiveNav(2);
+            findKeywords();
+        }
+        
+        function showStats() {
+            updateActiveNav(3);
+            showToast('📊 Stats', 'Check your SEO performance and rankings!');
+        }
+        
+        function updateActiveNav(index) {
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+        }
+        
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
+        
+        // Add loading animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Prevent zoom on input focus (iOS)
+        document.addEventListener('touchstart', function() {
+            if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') {
+                document.activeElement.scrollIntoView();
+            }
+        });
+        
+        console.log('🚀 AI SEO Master Mobile App Loaded!');
+    </script>
+</body>
+</html>

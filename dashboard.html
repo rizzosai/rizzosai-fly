@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizzo's AI Business - Back Office Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <h2><i class="fas fa-robot"></i> Rizzo's AI Hub</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="#payments" class="nav-item" data-page="payments">
+                <i class="fas fa-credit-card"></i> Payments
+            </a>
+            <a href="#subscribers" class="nav-item" data-page="subscribers">
+                <i class="fas fa-users"></i> Subscribers
+            </a>
+            <a href="#products" class="nav-item" data-page="products">
+                <i class="fas fa-box"></i> Products
+            </a>
+            <a href="#analytics" class="nav-item" data-page="analytics">
+                <i class="fas fa-chart-bar"></i> Analytics
+            </a>
+            <a href="#content" class="nav-item" data-page="content">
+                <i class="fas fa-edit"></i> Content
+            </a>
+            <a href="#settings" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count">3</span>
+                </div>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User" class="profile-image">
+                    <span>Rizzo</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div class="page active" id="dashboard">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$3,247</h3>
+                        <p>This Month Revenue</p>
+                        <span class="stat-change positive">+18.2%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>127</h3>
+                        <p>Total Sales</p>
+                        <span class="stat-change positive">+12.5%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1,834</h3>
+                        <p>Subscribers</p>
+                        <span class="stat-change positive">+8.3%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12,456</h3>
+                        <p>Blog Views</p>
+                        <span class="stat-change positive">+24.7%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>Revenue Overview</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Traffic Sources</h3>
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-dollar-sign activity-icon payment"></i>
+                        <div class="activity-details">
+                            <p><strong>New Payment Received</strong></p>
+                            <p>$97 - AI Course Purchase</p>
+                            <span class="activity-time">2 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-user-plus activity-icon subscriber"></i>
+                        <div class="activity-details">
+                            <p><strong>New Subscriber</strong></p>
+                            <p>john.doe@email.com joined newsletter</p>
+                            <span class="activity-time">15 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-shopping-cart activity-icon sale"></i>
+                        <div class="activity-details">
+                            <p><strong>Product Sale</strong></p>
+                            <p>ChatGPT Templates Pack - $47</p>
+                            <span class="activity-time">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payments Page -->
+        <div class="page" id="payments">
+            <div class="page-header">
+                <h2>Payment Management</h2>
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Payment Method
+                </button>
+            </div>
+
+            <!-- Payment Stats -->
+            <div class="payment-stats">
+                <div class="payment-card">
+                    <h4>Total Revenue</h4>
+                    <div class="amount">$10,847</div>
+                    <span class="period">Last 90 days</span>
+                </div>
+                <div class="payment-card">
+                    <h4>Pending Payments</h4>
+                    <div class="amount">$523</div>
+                    <span class="period">3 transactions</span>
+                </div>
+                <div class="payment-card">
+                    <h4>Refunds</h4>
+                    <div class="amount">$150</div>
+                    <span class="period">2 refunds</span>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <h3>Payment Methods</h3>
+                <div class="method-card">
+                    <i class="fab fa-stripe"></i>
+                    <div class="method-info">
+                        <h4>Stripe</h4>
+                        <p>Connected - Processing payments</p>
+                    </div>
+                    <span class="status active">Active</span>
+                </div>
+                <div class="method-card">
+                    <i class="fab fa-paypal"></i>
+                    <div class="method-info">
+                        <h4>PayPal</h4>
+                        <p>Connected - Backup processor</p>
+                    </div>
+                    <span class="status active">Active</span>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="transactions-table">
+                <h3>Recent Transactions</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sep 29, 2025</td>
+                            <td>john@email.com</td>
+                            <td>AI Course Bundle</td>
+                            <td>$97</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td><button class="btn-small">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Sep 29, 2025</td>
+                            <td>sarah@email.com</td>
+                            <td>ChatGPT Templates</td>
+                            <td>$47</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                            <td><button class="btn-small">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>Sep 28, 2025</td>
+                            <td>mike@email.com</td>
+                            <td>Premium Prompts</td>
+                            <td>$27</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td><button class="btn-small">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Subscribers Page -->
+        <div class="page" id="subscribers">
+            <div class="page-header">
+                <h2>Subscriber Management</h2>
+                <button class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Import Subscribers
+                </button>
+            </div>
+
+            <!-- Subscriber Stats -->
+            <div class="subscriber-stats">
+                <div class="stat-item">
+                    <h4>Total Subscribers</h4>
+                    <span class="count">1,834</span>
+                </div>
+                <div class="stat-item">
+                    <h4>Active This Month</h4>
+                    <span class="count">1,245</span>
+                </div>
+                <div class="stat-item">
+                    <h4>Unsubscribe Rate</h4>
+                    <span class="count">2.3%</span>
+                </div>
+                <div class="stat-item">
+                    <h4>Open Rate</h4>
+                    <span class="count">28.5%</span>
+                </div>
+            </div>
+
+            <!-- Email Lists -->
+            <div class="email-lists">
+                <h3>Email Lists</h3>
+                <div class="list-card">
+                    <div class="list-info">
+                        <h4>AI Money-Making Newsletter</h4>
+                        <p>1,456 subscribers • 32.1% open rate</p>
+                    </div>
+                    <button class="btn btn-secondary">Manage</button>
+                </div>
+                <div class="list-card">
+                    <div class="list-info">
+                        <h4>Course Buyers</h4>
+                        <p>287 subscribers • 45.7% open rate</p>
+                    </div>
+                    <button class="btn btn-secondary">Manage</button>
+                </div>
+                <div class="list-card">
+                    <div class="list-info">
+                        <h4>Free Resource Downloads</h4>
+                        <p>91 subscribers • 18.3% open rate</p>
+                    </div>
+                    <button class="btn btn-secondary">Manage</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div class="page" id="products">
+            <div class="page-header">
+                <h2>Product Management</h2>
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add Product
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>AI Money-Making Course</h4>
+                        <p>Complete training system</p>
+                        <div class="product-stats">
+                            <span>$297 • 47 sales</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-small">Edit</button>
+                        <button class="btn-small">Stats</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>ChatGPT Templates Pack</h4>
+                        <p>100+ money-making prompts</p>
+                        <div class="product-stats">
+                            <span>$47 • 156 sales</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-small">Edit</button>
+                        <button class="btn-small">Stats</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>AI Business Blueprint</h4>
+                        <p>Step-by-step guide</p>
+                        <div class="product-stats">
+                            <span>$97 • 73 sales</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-small">Edit</button>
+                        <button class="btn-small">Stats</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other pages would continue here... -->
+        
+        <!-- Quick Actions Panel -->
+        <div class="quick-actions">
+            <button class="action-btn" onclick="showQuickPayment()">
+                <i class="fas fa-credit-card"></i>
+                Quick Payment Link
+            </button>
+            <button class="action-btn" onclick="showEmailComposer()">
+                <i class="fas fa-envelope"></i>
+                Send Email Blast
+            </button>
+            <button class="action-btn" onclick="showProductCreator()">
+                <i class="fas fa-plus-circle"></i>
+                New Product
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for Quick Actions -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
